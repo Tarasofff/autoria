@@ -1,0 +1,115 @@
+export interface AutoriaApiCarResponse {
+  userId: number;
+  userBlocked: number[];
+  chipsCount: number;
+  locationCityName: string;
+  cityLocative: string;
+  auctionPossible: boolean;
+  exchangePossible: boolean;
+  realtyExchange: boolean;
+  exchangeType: string;
+  exchangeTypeId: number;
+  addDate: string;
+  updateDate: string;
+  expireDate: string;
+  soldDate: string;
+  userHideADSStatus: boolean;
+  userPhoneData: {
+    phoneId: string;
+    phone: string;
+  };
+  USD: number;
+  UAH: number;
+  EUR: number;
+  isAutoAddedByPartner: boolean;
+  partnerId: number;
+  levelData: {
+    level: number;
+    label: number;
+    period: number;
+    hotType: string;
+    expireDate: string;
+  };
+  autoData: {
+    active: boolean;
+    description: string;
+    version: string;
+    onModeration: boolean;
+    year: number;
+    autoId: number;
+    bodyId: number;
+    statusId: number;
+    withVideo: boolean;
+    race: string;
+    raceInt: number;
+    fuelId: number;
+    fuelName: string;
+    fuelNameEng: string;
+    gearBoxId: number;
+    gearboxName: string;
+    driveId: number;
+    driveName: string;
+    isSold: boolean;
+    mainCurrency: string;
+    fromArchive: boolean;
+    categoryId: number;
+    categoryNameEng: string;
+    subCategoryNameEng: string;
+    custom: number;
+  };
+  markName: string;
+  markNameEng: string;
+  markId: number;
+  modelName: string;
+  modelNameEng: string;
+  modelId: number;
+  photoData: {
+    count: number;
+    seoLinkM: string;
+    seoLinkSX: string;
+    seoLinkB: string;
+    seoLinkF: string;
+  };
+  linkToView: string;
+  title: string;
+  stateData: {
+    name: string;
+    regionName: string;
+    regionNameEng: string;
+    linkToCatalog: string;
+    title: string;
+    stateId: number;
+    cityId: number;
+  };
+  oldTop: {
+    isActive: boolean;
+    expireDate: string;
+  };
+  canSetSpecificPhoneToAdvert: boolean;
+  dontComment: number;
+  sendComments: number;
+  badges: any[];
+  VIN: string;
+  haveInfotechReport: boolean;
+  checkedVin: {
+    orderId: number;
+    vin: string;
+    isShow: boolean;
+  };
+  hasWebP: number;
+  moderatedAbroad: boolean;
+  secureKey: string;
+  isLeasing: number;
+  dealer: {
+    link: string;
+    logo: string;
+    type: string;
+    id: number;
+    name: string;
+    packageId: number;
+    typeId: number;
+  };
+  withInfoBar: boolean;
+  infoBarText: string;
+  optionStyles: any[];
+}

@@ -1,0 +1,112 @@
+version: "3.3"
+
+services:
+
+  autoria_ad_parser:
+    container_name: autoria_ad_parser
+    restart: always
+    env_file:
+      - ../environments/.env
+    build:
+      context: ../
+      dockerfile: ./docker/autoria_ad_parser/Dockerfile
+    volumes:
+      - ../autoria_ad_parser:/app/autoria_ad_parser
+      - /app/autoria_ad_parser/node_modules
+    networks:
+      - arp-network
+    ports:
+      - '9091:3000'
+    # deploy:
+    #   resources:
+    #     limits:
+    #       cpus: '2'
+    #       memory: 4G      
+
+  autoria_auction_manager:
+    container_name: autoria_auction_manager
+    restart: always
+    env_file:
+      - ../environments/.env
+    build:
+      context: ../
+      dockerfile: ./docker/autoria_auction_manager/Dockerfile
+    volumes:
+      - ../autoria_auction_manager:/app/autoria_auction_manager
+      - /app/autoria_auction_manager/node_modules
+    networks:
+      - arp-network
+    ports:
+      - '9092:3001'
+    # deploy:
+    #   resources:
+    #     limits:
+    #       cpus: '0.5'
+    #       memory: 1G      
+
+  autoria_mvd_vehicles_dataset:
+    container_name: autoria_mvd_vehicles_dataset
+    restart: always
+    env_file:
+      - ../environments/.env
+    build:
+      context: ../
+      dockerfile: ./docker/autoria_mvd_vehicles_dataset/Dockerfile
+    volumes:
+      - ../autoria_mvd_vehicles_dataset:/app/autoria_mvd_vehicles_dataset
+      - /app/autoria_mvd_vehicles_dataset/node_modules
+    networks:
+      - arp-network
+    ports:
+      - '9093:3002'
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 2G            
+
+  autoria_vin_report_parser:
+    container_name: autoria_vin_report_parser
+    restart: always
+    env_file:
+      - ../environments/.env
+    build:
+      context: ../
+      dockerfile: ./docker/autoria_vin_report_parser/Dockerfile
+    volumes:
+      - ../autoria_vin_report_parser:/app/autoria_vin_report_parser
+      - /app/autoria_vin_report_parser/node_modules
+    networks:
+      - arp-network
+    ports:
+      - '9094:3003'
+    # deploy:
+    #   resources:
+    #     limits:
+    #       cpus: '1'
+    #       memory: 3G      
+
+  autoria_rabbitmq:
+    container_name: autoria_rabbitmq
+    # links:
+    #   - autoria_ad_parser_dev
+    env_file:
+      - ../environments/.env
+    restart: always
+    build:
+      context: ..
+      dockerfile: ./docker/rabbitmq/Dockerfile
+    ports:
+      - 5673:5672
+      - 15673:15672
+    networks:
+      - arp-network
+    # deploy:
+    #   resources:
+    #     limits:
+    #       cpus: '0.5'
+    #       memory: 2G      
+
+networks:
+  arp-network:
+    driver: bridge
